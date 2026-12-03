@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Ly Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student engineer's portfolio, clean and confident
+   IDEA an engineering drawing sheet: white paper, title blocks, CAD-blue parts, fine rules
+   PICTURE Noah's own exploded-view drawing, large on a paper sheet, figures in a title block beside it
+   COLOUR white paper, ink, CAD blue field (#a9cbe9 from his model) with deep blue #1d5fa8 accent
+   TYPE Archivo display + Inter text
+   LAYOUT name across the top, sheet + title-block figures below; phone stacks name, sheet, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1520);--ink:light-dark(#14181f,#e7edf4);--mute:light-dark(#4d5866,#a5b2c2);--field:light-dark(#a9cbe9,#14304f);--fieldink:light-dark(#0e2440,#e7edf4);--blue:light-dark(#1d5fa8,#7fb4ec);--line:light-dark(#d5dde6,#26364a);--panel:light-dark(#f4f8fc,#121e2c);--paper:#ffffff;--grey:light-dark(#9aa5b1,#6d7b8c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--field);color:var(--fieldink);border-bottom:1px solid color-mix(in srgb,var(--fieldink) 18%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:Archivo,sans-serif;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:8px 0;display:inline-block}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{background:var(--field);color:var(--fieldink)}
+.hero h1{font-size:clamp(48px,8vw,88px);font-weight:800}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:44em;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--fieldink);color:var(--field);border:2px solid var(--fieldink)}
+.btn.alt{background:transparent;color:var(--fieldink)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sheetrow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:clamp(24px,4vw,40px)}
+.sheet{background:var(--paper);border:1px solid #9fb3c8;border-radius:4px;padding:10px;box-shadow:0 10px 0 -4px color-mix(in srgb,var(--fieldink) 14%,transparent)}
+.sheet img{width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.hero .cap{color:var(--fieldink);opacity:.85}
+.block{background:var(--paper);color:#14181f;border:1.5px solid #14181f;display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
+.block div{border:1px solid #14181f;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.block div.wide{grid-column:1/-1}
+.block strong{font-family:Archivo,sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap}
+.block span{font-size:14px;color:#3d4753;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--panel)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2.4vw,28px);background:var(--panel);margin-top:22px;align-items:center}
+.card .sheet{box-shadow:none}
+.card p{margin:10px 0 16px;color:var(--mute)}
+.case{border-top:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border:1px solid var(--line);border-radius:6px;margin:22px 0 8px;overflow:hidden}
+.meta div{padding:12px 14px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.meta dt{font-size:14px;color:var(--mute)}
+.meta dd{margin:2px 0 0;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px}
+.two p,.two li{max-width:62ch}
+.role li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+.sec{margin-top:clamp(40px,6vw,64px)}
+.sec>h3+p{margin-top:8px;color:var(--mute);max-width:70ch}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:16px}
+.gal figure{flex:0 0 min(560px,86%);scroll-snap-align:start;margin:0}
+.gal .sheet{height:clamp(240px,34vw,400px);display:flex;align-items:center;justify-content:center;box-shadow:none}
+.gal .sheet img{max-height:100%;width:auto;object-fit:contain}
+.galbar{display:flex;gap:8px;align-items:center}
+.galbar button{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.galbar button:hover{background:var(--panel)}
+.big{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 6px;align-items:baseline}
+.big b{font-family:Archivo,sans-serif;font-size:clamp(36px,5vw,56px);line-height:1;white-space:nowrap}
+.big span{display:block;font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.dot.b{background:var(--grey)}
+.dot.a{background:var(--blue)}
+.rows{border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.6em 4.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0;font-size:14px}
+.r.h{color:var(--mute);border-bottom:1px solid var(--ink)}
+.r .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk{position:relative;height:18px}
+.trk .z{position:absolute;top:0;bottom:0;width:1.5px;background:var(--ink);opacity:.55}
+.trk .band5{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.trk .lk{position:absolute;top:8px;height:2px;background:var(--line)}
+.trk i{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.trk i.b{background:var(--grey)}
+.trk i.a{background:var(--blue)}
+.axis{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.6em 4.6em;gap:10px;font-size:13px;color:var(--mute);padding-top:4px}
+.axis>div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.bars .r{grid-template-columns:7.5em minmax(0,1fr) 5.5em}
+.bar{height:16px;background:var(--grey);border-radius:2px}
+.bar.on{background:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mute);border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--ink)}
+.scroll{overflow-x:auto}
+.next li{margin-bottom:6px}
+.about .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.skills dt{font-weight:600;margin-top:14px}
+.skills dd{margin:2px 0 0;color:var(--mute)}
+.xp{border-left:3px solid var(--field);padding-left:14px;margin:14px 0}
+.xp b{display:block}
+.xp span{font-size:14px;color:var(--mute)}
+.contact{background:var(--field);color:var(--fieldink)}
+.contact p{font-size:18px;margin:12px 0 20px}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.sheetrow,.card,.two,.about .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.r,.axis{grid-template-columns:3.9em minmax(0,1fr) 4.7em 4.7em;gap:6px;font-size:13px}.r>span{white-space:nowrap}.bars .r{grid-template-columns:6.2em minmax(0,1fr) 4.6em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Noah Ly</b>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1>Noah Ly</h1>
+    <p class="lede">Electrical and Computer Engineering student at The Ohio State University. I model parts in CAD, 3D print them, and test them until the numbers hold up.</p>
+    <div class="btns">
+      <a class="btn" href="#smart-bin">See the smart bin project</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <div class="sheetrow">
+      <figure style="margin:0">
+        <div class="sheet"><img src="img/exploded-view.png" alt="Exploded-view engineering drawing of the smart bin: bin structure, lid, microcontroller, ultrasonic sensor and battery pack, with a parts list" width="871" height="673"></div>
+        <figcaption class="cap">Exploded view of the smart bin, which I drew in Onshape.</figcaption>
+      </figure>
+      <div class="block" aria-label="Smart bin results">
+        <div class="wide"><strong>10.49% → 1.49%</strong><span>Average sensor error, before and after the offset correction</span></div>
+        <div><strong>$175</strong><span>Projected unit cost, scaled to 150 L</span></div>
+        <div><strong>2+ yrs</strong><span>Estimated battery life on one 9V</span></div>
+        <div><strong>24/25</strong><span>Verification scorecard</span></div>
+        <div><strong>4</strong><span>Engineering drawings</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects" class="band">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <article class="card">
+      <div class="sheet"><img src="img/multiview-bin.png" alt="Multiview drawing of the smart bin with overall dimensions" width="920" height="711"></div>
+      <div>
+        <h3>Ultrasonic fill-sensing smart trash bin</h3>
+        <p>A low-cost smart bin that measures how full it is with an ultrasonic sensor, designed to cut the price of commercial smart bins by more than half.</p>
+        <ul class="chips">
+          <li>Onshape CAD</li><li>Engineering drawings</li><li>3D printing (PLA)</li><li>Arduino Mega 2560</li><li>HC-SR04 sensor</li><li>Testing and calibration</li><li>Cost optimization</li>
+        </ul>
+        <p style="margin-bottom:0"><a class="btn" style="background:var(--ink);color:var(--bg);border-color:var(--ink)" href="#smart-bin">Read the case study</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="smart-bin" class="band case">
+  <div class="wrap">
+    <h2>Smart trash bin: making fill sensing affordable</h2>
+    <dl class="meta">
+      <div><dt>Course</dt><dd>FEH ENGR 1282, The Ohio State University</dd></div>
+      <div><dt>When</dt><dd>Jan – Apr 2026</dd></div>
+      <div><dt>Team</dt><dd>4 engineering students</dd></div>
+      <div><dt>Shown at</dt><dd>2026 Fundamentals of Engineering Showcase</dd></div>
+    </dl>
+
+    <div class="two">
+      <div>
+        <h3>The problem</h3>
+        <p>Overflowing public bins spread litter, pests and disease, and trucks waste fuel emptying bins on fixed schedules whether they are full or not. Smart bins fix this by reporting when they are full, but they cost $500 to $4,800 each, which keeps most cities from using them.</p>
+        <p>Our goal: a smart bin that senses its fill level accurately for a fraction of that cost, with a battery that lasts at least 6 to 12 months.</p>
+      </div>
+      <div>
+        <h3>My role</h3>
+        <ul class="role">
+          <li>Modeled the bin and sensor-mounting lid in Onshape and made the engineering drawings</li>
+          <li>3D printed the 2.8 L PLA prototype</li>
+          <li>Ran the sensor accuracy and scan-time tests</li>
+          <li>Worked out how long and how often the sensor should scan</li>
+          <li>Optimized component costs for the scaled-up bin</li>
+          <li>Researched battery life from component datasheets</li>
+        </ul>
+        <p class="note">A teammate wrote the Arduino code.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+        <div>
+          <h3>Design: CAD and drawings</h3>
+          <p class="note" style="margin:8px 0 0;max-width:62ch">I measured and tuned the lid in Onshape until the sensor fit and the parts could still be printed. The lid rests on a ledge so it lifts off easily.</p>
+        </div>
+        <div class="galbar"><button id="gp" aria-label="Previous drawing">‹</button><button id="gn" aria-label="Next drawing">›</button></div>
+      </div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Drawings and prototype photo">
+        <figure><div class="sheet"><img src="img/exploded-view.png" alt="Exploded view with parts list" loading="lazy"></div><figcaption class="cap">Exploded view with parts list</figcaption></figure>
+        <figure><div class="sheet"><img src="img/multiview-bin.png" alt="Multiview drawing with overall dimensions" loading="lazy"></div><figcaption class="cap">Multiview drawing with overall dimensions (inches)</figcaption></figure>
+        <figure><div class="sheet"><img src="img/lid-drawing.png" alt="Detailed lid drawing" loading="lazy"></div><figcaption class="cap">Detailed lid drawing</figcaption></figure>
+        <figure><div class="sheet"><img src="img/bin-drawing.png" alt="Detailed bin structure drawing" loading="lazy"></div><figcaption class="cap">Detailed bin structure drawing</figcaption></figure>
+        <figure><div class="sheet"><img src="img/prototype.jpg" alt="Printed prototype with the sensor and Arduino on the lid and stacked cards inside" loading="lazy"></div><figcaption class="cap">Printed prototype during testing. Stacked cards set known fill heights.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>A 1.5 cm offset correction cut average sensor error from 10.49% to 1.49%</h3>
+      <p>We stacked cards in the bin to 16 known heights from 0 to 15.5 cm, scanned for 5 seconds (about 94 readings averaged), and compared the sensor's distance with a ruler measurement. The sensor read about 1.5 cm short every time, so adding a 1.5 cm offset brought the readings in line.</p>
+      <div class="big">
+        <div><b>10.49%</b><span>average error, raw</span></div>
+        <div><b style="color:var(--blue)">1.49%</b><span>average error, corrected</span></div>
+        <div><b>±5%</b><span>ideal target</span></div>
+      </div>
+      <div class="legend"><span><i class="dot b"></i>Raw reading</span><span><i class="dot a"></i>With 1.5 cm offset</span><span>Shaded band: ±5% target</span></div>
+      <div class="rows" id="acc"></div>
+      <div class="axis" id="accx"></div>
+    </div>
+
+    <div class="two sec">
+      <div>
+        <h3>Shorter scans were slightly more accurate</h3>
+        <p class="note">Error at one fixed height for scan times of 1 to 10 seconds. One second gave the lowest error, so the sensor only needs to wake for 1 second each hour.</p>
+        <div class="rows bars" id="scan"></div>
+      </div>
+      <div>
+        <h3>Battery life: 1 second per hour stretches one 9V to years</h3>
+        <p class="note">Estimated from datasheets: about 55 mA draw (40 mA Arduino, 15 mA sensor) and a 400 mAh 9V battery. Not yet tested physically; the paper's more conservative figure is 736 days. Both beat the 6 to 12 month goal.</p>
+        <div class="rows bars" id="batt"></div>
+      </div>
+    </div>
+
+    <div class="two sec">
+      <div>
+        <h3>Cost: $175 for a full-size bin</h3>
+        <p class="note">Prices from the Ohio State EED Store and Uline. The scaled version fits the sensor kit to a 55-gallon commercial can.</p>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>Item</th><th class="n">2.8 L prototype</th><th class="n">Scaled bin</th></tr></thead>
+            <tbody id="cost"></tbody>
+            <tfoot><tr><td>Total</td><td class="n">$64.43</td><td class="n">$175</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Against the market</h3>
+        <p class="note">Unit cost compared with our $300 target and commercial smart bins.</p>
+        <div class="rows bars" id="mkt"></div>
+        <h3 style="margin-top:32px">Scorecard: 24 of 25</h3>
+        <p class="note">The only point missed was the stretch goal on cost.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Requirement</th><th>Result</th><th class="n">Score</th></tr></thead>
+            <tbody id="score"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two sec">
+      <div>
+        <h3>What I'd do next</h3>
+        <ul class="next">
+          <li>Test battery life on real hardware instead of estimating it</li>
+          <li>Design an enclosure that protects the sensor from weather, chemicals and rough handling</li>
+          <li>Add a way for the bin to report when it is full, over an IoT network or SMS</li>
+          <li>Check how long the ultrasonic sensor itself lasts in the field</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Read more</h3>
+        <p><a href="https://u.osu.edu/sustainabiliteam/">Team project website</a></p>
+        <p><a href="https://u.osu.edu/sustainabiliteam/conference-paper/">Conference paper</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band about case">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="grid">
+      <div>
+        <p>I'm an Electrical and Computer Engineering student at Ohio State in the Fundamentals of Engineering for Honors program, graduating in 2029. I like hands-on work: turning an idea into a CAD model, printing it, and testing it against real numbers.</p>
+        <p>Outside class I serve on the executive board of the Khmer Student Association, and I spent a summer as an IT intern keeping a school district's devices running.</p>
+        <div class="xp"><b>IT Intern, Hamilton Local School District</b><span>May – Sep 2024</span><br>Repaired Chromebooks, deployed new devices and connected them to the district Wi-Fi, and assembled classroom charging carts.</div>
+        <div class="xp"><b>Khmer Student Association, Ohio State</b><span>Director of Membership 2025–26, Fundraising Chair 2026–27</span></div>
+      </div>
+      <dl class="skills">
+        <dt>CAD and prototyping</dt><dd>Onshape, engineering drawings, 3D printing (PLA), rapid prototyping</dd>
+        <dt>Hardware and sensors</dt><dd>Arduino microcontrollers, ultrasonic sensors, sensor testing, battery life estimation, hardware repair</dd>
+        <dt>Programming</dt><dd>C++ and MATLAB (coursework)</dd>
+        <dt>Analysis and communication</dt><dd>Test design, data analysis, cost optimization, technical writing, conference presentations</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for summer 2027 engineering internships. Email me at <a href="mailto:ly.216@osu.edu" style="color:inherit;font-weight:600">ly.216@osu.edu</a>.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Noah Ly</div></footer>
+
+<script>
+{
+  const acc = [[0,5.86,-0.90],[1.5,9.34,2.08],[2.5,13.57,5.95],[3.5,9.48,1.45],[4.5,12.05,3.57],[5.5,9.60,0.60],[6.5,10.66,1.08],[7.5,9.75,-0.48],[8.5,5.27,-5.71],[9.5,12.15,0.32],[10.5,14.31,1.46],[11.5,15.65,1.59],[12.5,6.83,-8.69],[13.5,12.92,-4.38],[14.5,10.30,-9.26],[15.5,10.04,-12.44]];
+  const lo = -15, hi = 17, pos = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+  const fmt = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  document.getElementById('acc').innerHTML =
+    '<div class="r h"><span>Cards</span><span>Error</span><span class="n">Raw</span><span class="n">Fixed</span></div>' +
+    acc.map(([h, b, a]) => {
+      const l = Math.min(b, a), w = Math.abs(b - a);
+      return `<div class="r"><span>${h} cm</span><div class="trk"><div class="band5" style="left:${pos(-5)};width:${(10/(hi-lo)*100).toFixed(2)}%"></div><div class="z" style="left:${pos(0)}"></div><div class="lk" style="left:${pos(l)};width:${(w/(hi-lo)*100).toFixed(2)}%"></div><i class="b" style="left:${pos(b)}"></i><i class="a" style="left:${pos(a)}"></i></div><span class="n">${fmt(b)}</span><span class="n" style="color:var(--blue)">${fmt(a)}</span></div>`;
+    }).join('');
+  document.getElementById('accx').innerHTML = '<div></div><div>' + [-10, 0, 10].map(t => `<span style="left:${pos(t)}">${t > 0 ? '+' : ''}${t}%</span>`).join('') + '</div><div></div><div></div>';
+
+  const scan = [6.93,7.24,7.14,7.03,7.24,7.96,7.86,8.17,8.17,8.07];
+  document.getElementById('scan').innerHTML = scan.map((e, i) =>
+    `<div class="r"><span>${i + 1} s scan</span><div class="bar${i === 0 ? ' on' : ''}" style="width:${(e / 8.5 * 100).toFixed(1)}%"></div><span class="n">${e.toFixed(2)}%</span></div>`).join('');
+
+  const batt = [['10 s / hour', 109], ['5 s / hour', 218], ['1 s / hour', 1090]];
+  document.getElementById('batt').innerHTML = batt.map(([k, d], i) =>
+    `<div class="r"><span>${k}</span><div class="bar${i === 2 ? ' on' : ''}" style="width:${(d / 1090 * 100).toFixed(1)}%"></div><span class="n">${d.toLocaleString()} days</span></div>`).join('') +
+    `<div class="r"><span>Goal</span><div class="bar" style="width:${(365 / 1090 * 100).toFixed(1)}%;background:transparent;border:1.5px dashed var(--grey)"></div><span class="n">≤ 365 days</span></div>`;
+
+  const cost = [['Bin','$0.37 (printed)','$74 (55 gal can)'],['Lid','$5.91 (printed)','$29'],['Arduino Mega 2560','$49.90','$49.90'],['HC-SR04 sensor','$3.95','$3.95'],['9V battery and connector','$0.90','$3.84'],['USB A-B cord','$2.40','$10.25'],['Jumper wires','$1.00','$4.28']];
+  document.getElementById('cost').innerHTML = cost.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+
+  const mkt = [['Our bin', 175, 175, true], ['Our target', 300, 300], ['Commercial', 500, 4800]];
+  document.getElementById('mkt').innerHTML = mkt.map(([k, a, b, on]) => {
+    const l = (a === b ? 0 : a / 4800 * 100), w = (a === b ? a : b - a) / 4800 * 100;
+    return `<div class="r"><span>${k}</span><div style="position:relative;height:16px"><div class="bar${on ? ' on' : ''}" style="position:absolute;left:${l.toFixed(1)}%;width:${Math.max(w, 1).toFixed(1)}%"></div></div><span class="n">${a === b ? '$' + a : '$' + a + '–' + (b / 1000) + 'k'}</span></div>`;
+  }).join('');
+
+  const score = [['Fill sensor accuracy','1.49% error (goal ±5%)','5/5'],['Battery life','2+ years (goal 6–12 months)','8/8'],['Cost per unit','$175 (target $300, stretch $150)','5/6'],['Bin capacity','2.8 L prototype, scales to 150 L','3/3'],['Durability','PLA 40 MPa vs. HDPE 26–33 MPa','3/3']];
+  document.getElementById('score').innerHTML = score.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+
+  const gal = document.getElementById('gal');
+  const step = d => { const f = gal.querySelector('figure'); gal.scrollBy({ left: d * (f.offsetWidth + 16), behavior: 'smooth' }); };
+  document.getElementById('gp').addEventListener('click', () => step(-1));
+  document.getElementById('gn').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+}
+</script>
+</body>
+</html>
